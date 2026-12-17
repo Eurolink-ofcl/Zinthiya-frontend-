@@ -943,7 +943,15 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
             const id = String(n?.id || "");
             const title = String(n?.title || "");
             const body = String(n?.body || "");
-            if (id.startsWith("alloc-appr-") || title.includes("Grant Approved") || body.includes("Trustees Relief Committee")) {
+            const tag = String(n?.tag || "");
+            if (
+              id.startsWith("alloc-") ||
+              tag === "Disbursement" ||
+              title.includes("Grant Approved") ||
+              title.includes("Assistance Distributed") ||
+              body.includes("Trustees Relief Committee") ||
+              body.includes("Official disbursement of")
+            ) {
               return false;
             }
             if (id.startsWith("req-appr-") || title.startsWith("Support Application Approved:")) {
@@ -1221,11 +1229,15 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
               const id = String(n?.id || "");
               const title = String(n?.title || "");
               const body = String(n?.body || "");
+              const tag = String(n?.tag || "");
               return (
-                !id.startsWith("alloc-appr-") &&
+                !id.startsWith("alloc-") &&
+                tag !== "Disbursement" &&
                 !id.startsWith("req-appr-") &&
                 !title.includes("Grant Approved") &&
+                !title.includes("Assistance Distributed") &&
                 !body.includes("Trustees Relief Committee") &&
+                !body.includes("Official disbursement of") &&
                 !title.startsWith("Support Application Approved:")
               );
             })
