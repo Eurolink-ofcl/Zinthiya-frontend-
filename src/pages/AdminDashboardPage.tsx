@@ -281,15 +281,16 @@ export const PERMISSION_MODULES = [
       { key: "beneficiaries:write", label: "Create, Edit & Assign Casework", desc: "Register beneficiaries, assign advocates, review requests & manage files" },
     ],
   },
-  {
-    module: "Fund Allocation & Distribution",
-    id: "allocations",
-    icon: Landmark,
-    items: [
-      { key: "allocations:read", label: "View Fund Allocations", desc: "Inspect charitable grants, budget sources & distribution history" },
-      { key: "allocations:write", label: "Commit Funds & Disburse Vouchers", desc: "Allocate new assistance funding and dispatch vouchers / cash" },
-    ],
-  },
+  // Hidden per PM request: Fund Allocation & Distribution
+  // {
+  //   module: "Fund Allocation & Distribution",
+  //   id: "allocations",
+  //   icon: Landmark,
+  //   items: [
+  //     { key: "allocations:read", label: "View Fund Allocations", desc: "Inspect charitable grants, budget sources & distribution history" },
+  //     { key: "allocations:write", label: "Commit Funds & Disburse Vouchers", desc: "Allocate new assistance funding and dispatch vouchers / cash" },
+  //   ],
+  // },
   {
     module: "Donor Management (CRM)",
     id: "donors",
@@ -5028,7 +5029,7 @@ export function AdminDashboardPage() {
     { id: "campaigns", label: "Campaign Management", icon: Megaphone },
     { id: "donations", label: "Donation Management", icon: CreditCard },
     { id: "beneficiaries", label: "Beneficiary Management", icon: HeartHandshake },
-    { id: "allocations", label: "Fund Allocation & Distribution", icon: Landmark },
+    // Hidden per PM request: { id: "allocations", label: "Fund Allocation & Distribution", icon: Landmark },
     { id: "comms", label: "Communications", icon: MessagesSquare },
     { id: "newsletter", label: "Newsletter Management", icon: Mail },
     { id: "reports", label: "Reports & Analytics", icon: TrendingUp },
@@ -13551,6 +13552,7 @@ export function AdminDashboardPage() {
                         <span>Open Full Case File</span>
                       </button>
 
+                      {/* Hidden per PM request: Allocate Relief Funds shortcut
                       <button
                         type="button"
                         onClick={() => {
@@ -13561,6 +13563,7 @@ export function AdminDashboardPage() {
                         <Landmark size={13} />
                         <span>Allocate Relief Funds</span>
                       </button>
+                      */}
                     </div>
                   </div>
                 )}
