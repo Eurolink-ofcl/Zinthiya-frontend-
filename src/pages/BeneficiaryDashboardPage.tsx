@@ -2583,7 +2583,8 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                 </div>
               </div>
 
-              {/* Financial Assistance & Welfare Summary (100% Dynamic Database Records) */}
+              {/* Hidden per PM request: Financial Assistance & Welfare Summary (100% Dynamic Database Records) */}
+              {false && (
               <div
                 className="beneficiary-card"
                 style={{
@@ -2755,6 +2756,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                   )}
                 </div>
               </div>
+              )}
 
               {/* 3. Two-Column Layout: Assigned Advocate Details & Recent Messages/Notifications */}
               <div
