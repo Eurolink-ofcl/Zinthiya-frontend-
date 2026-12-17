@@ -35,7 +35,7 @@ export default function App() {
       <Route path="/beneficiary/dashboard" element={<BeneficiaryDashboardPage />} />
       <Route path="/beneficiary/allocated-support" element={<Navigate to="/beneficiary/dashboard" replace />} />
       <Route path="/beneficiary/assistance" element={<Navigate to="/beneficiary/dashboard" replace />} />
-      <Route path="/beneficiary/history" element={<BeneficiaryDashboardPage initialTab="history" />} />
+      <Route path="/beneficiary/history" element={<Navigate to="/beneficiary/dashboard" replace />} />
       <Route path="/beneficiary/messages" element={<BeneficiaryDashboardPage initialTab="messages" />} />
       <Route path="/beneficiary/advocate" element={<BeneficiaryDashboardPage initialTab="messages" />} />
       <Route path="/client" element={<Navigate to="/beneficiary/dashboard" replace />} />

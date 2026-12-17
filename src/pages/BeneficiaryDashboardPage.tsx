@@ -1453,7 +1453,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
     { id: "dashboard" as const, label: t("nav_dashboard", "Dashboard"), icon: LayoutDashboard },
     { id: "profile" as const, label: t("nav_profile", "My Profile"), icon: User },
     // Hidden per PM request: { id: "assistance" as const, label: t("nav_assistance", "Allocated Assistance"), icon: Wallet },
-    { id: "history" as const, label: t("nav_history", "Support History"), icon: History },
+    // Hidden per PM request: { id: "history" as const, label: t("nav_history", "Support History"), icon: History },
     { id: "messages" as const, label: t("nav_messages", "Messages / Advocate"), icon: MessagesSquare, badge: 1 },
     { id: "notifications" as const, label: t("nav_notifications", "Notifications"), icon: Bell, badge: notifications.filter(n => n.unread).length },
     { id: "language" as const, label: t("nav_language", "Language Settings"), icon: Languages },
@@ -2673,6 +2673,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                     <h4 style={{ fontSize: "14px", fontWeight: 800, color: "#241221", margin: 0 }}>
                       {t("recent_activity", "Recent activity")}
                     </h4>
+                    {/* Hidden per PM request: View full ledger button
                     {assistanceRecords.length > 0 && (
                       <button
                         type="button"
@@ -2689,6 +2690,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                         {t("view_all", "View full ledger →")}
                       </button>
                     )}
+                    */}
                   </div>
 
                   {assistanceRecords.length > 0 ? (
