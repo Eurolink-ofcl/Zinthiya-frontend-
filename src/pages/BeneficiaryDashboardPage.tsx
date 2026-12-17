@@ -938,8 +938,22 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
         }
 
         // Zero hardcoded/mock notifications: populate strictly from real database records
+        const filterHiddenNotifications = (list: any[]) =>
+          (list || []).filter((n) => {
+            const id = String(n?.id || "");
+            const title = String(n?.title || "");
+            const body = String(n?.body || "");
+            if (id.startsWith("alloc-appr-") || title.includes("Grant Approved") || body.includes("Trustees Relief Committee")) {
+              return false;
+            }
+            if (id.startsWith("req-appr-") || title.startsWith("Support Application Approved:")) {
+              return false;
+            }
+            return true;
+          });
+
         if (data && Array.isArray(data.notifications) && data.notifications.length > 0) {
-          setNotifications(data.notifications);
+          setNotifications(filterHiddenNotifications(data.notifications));
         } else {
           const realNotifs: any[] = [];
           const allocList = data?.allocations || [];
@@ -1034,7 +1048,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
           });
 
           realNotifs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          setNotifications(realNotifs);
+          setNotifications(filterHiddenNotifications(realNotifs));
         }
       } catch (err: any) {
         console.error("Failed to load live beneficiary portal data:", err);
@@ -1201,7 +1215,22 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
         if (refreshed.requests) setLiveRequests(refreshed.requests);
         if (refreshed.allocations) setLiveAllocations(refreshed.allocations);
         if (refreshed.stats) setLiveStats(refreshed.stats);
-        if (refreshed.notifications) setNotifications(refreshed.notifications);
+        if (refreshed.notifications) {
+          setNotifications(
+            (refreshed.notifications || []).filter((n: any) => {
+              const id = String(n?.id || "");
+              const title = String(n?.title || "");
+              const body = String(n?.body || "");
+              return (
+                !id.startsWith("alloc-appr-") &&
+                !id.startsWith("req-appr-") &&
+                !title.includes("Grant Approved") &&
+                !body.includes("Trustees Relief Committee") &&
+                !title.startsWith("Support Application Approved:")
+              );
+            })
+          );
+        }
       }
     } catch (err: any) {
       alert("Support request submitted. Caseworker has been alerted.");
