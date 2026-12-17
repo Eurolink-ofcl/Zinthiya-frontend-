@@ -1452,7 +1452,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
   const navItems = [
     { id: "dashboard" as const, label: t("nav_dashboard", "Dashboard"), icon: LayoutDashboard },
     { id: "profile" as const, label: t("nav_profile", "My Profile"), icon: User },
-    { id: "assistance" as const, label: t("nav_assistance", "Allocated Assistance"), icon: Wallet },
+    // Hidden per PM request: { id: "assistance" as const, label: t("nav_assistance", "Allocated Assistance"), icon: Wallet },
     { id: "history" as const, label: t("nav_history", "Support History"), icon: History },
     { id: "messages" as const, label: t("nav_messages", "Messages / Advocate"), icon: MessagesSquare, badge: 1 },
     { id: "notifications" as const, label: t("nav_notifications", "Notifications"), icon: Bell, badge: notifications.filter(n => n.unread).length },
@@ -2645,7 +2645,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                     </p>
                   </div>
 
-                  {/* Allocated Support KPI */}
+                  {/* Hidden per PM request: Allocated Support KPI
                   <div
                     style={{
                       padding: "16px 20px",
@@ -2664,6 +2664,7 @@ export function BeneficiaryDashboardPage({ initialTab = "dashboard" }: Beneficia
                       {t("kpi_allocated_sub", "Current active grants and assistance undergoing fulfillment.")}
                     </p>
                   </div>
+                  */}
                 </div>
 
                 {/* Recent Activity List (Dynamically populated from live requests and allocations) */}

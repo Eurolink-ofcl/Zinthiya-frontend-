@@ -33,8 +33,8 @@ export default function App() {
       <Route path="/beneficiary/forgot-password" element={<BeneficiaryAuthPage initialMode="forgot" />} />
       <Route path="/beneficiary/reset-password" element={<BeneficiaryAuthPage initialMode="reset" />} />
       <Route path="/beneficiary/dashboard" element={<BeneficiaryDashboardPage />} />
-      <Route path="/beneficiary/allocated-support" element={<BeneficiaryDashboardPage initialTab="assistance" />} />
-      <Route path="/beneficiary/assistance" element={<BeneficiaryDashboardPage initialTab="assistance" />} />
+      <Route path="/beneficiary/allocated-support" element={<Navigate to="/beneficiary/dashboard" replace />} />
+      <Route path="/beneficiary/assistance" element={<Navigate to="/beneficiary/dashboard" replace />} />
       <Route path="/beneficiary/history" element={<BeneficiaryDashboardPage initialTab="history" />} />
       <Route path="/beneficiary/messages" element={<BeneficiaryDashboardPage initialTab="messages" />} />
       <Route path="/beneficiary/advocate" element={<BeneficiaryDashboardPage initialTab="messages" />} />
